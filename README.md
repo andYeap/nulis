@@ -7,6 +7,7 @@ Nama situs: **Nulis**.
 ## Tautan publik
 
 - GitHub Pages: https://andyeap.github.io/nulis/
+- Vercel: https://nulis-one.vercel.app/ (project `nulis`; `nulis.vercel.app` sudah dipakai orang lain, jadi Vercel menamai domain `nulis-one`)
 - Repositori: https://github.com/andYeap/nulis
 
 ## Koleksi
