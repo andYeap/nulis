@@ -138,6 +138,34 @@ body {
   white-space: pre-wrap;
 }
 
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote-card {
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.quote-text {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+.quote-source {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 h1 {
   font-size: clamp(2rem, 6vw, 3.4rem);
   line-height: 1.1;
