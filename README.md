@@ -1,33 +1,28 @@
-# Cara menaruh situs ini di Vercel
+# Enam Bulan untuk Cinta — situs
 
-Situs ini statis: HTML, CSS, dan Markdown dibaca oleh JavaScript di browser. Tidak ada build.
+Situs statis: HTML, CSS, dan Markdown dibaca oleh JavaScript di browser. Tidak ada build.
 
-## Prasyarat
+## Tautan publik
 
-- Akun Vercel (gratis) atau repositori GitHub.
-- Jika memakai CLI, pasang Vercel CLI: `npm install -g vercel`.
+- GitHub Pages: https://andyeap.github.io/six-month-contract/
+- Repositori: https://github.com/andYeap/six-month-contract
 
-## Opsi 1: GitHub
+## Menaruh di GitHub Pages
 
-1. Buat repositori baru dan kirim isi folder `site` ke repositori itu.
-2. Di Vercel, pilih **Add New → Project**, impor repositori.
-3. Framework preset: **Other**. Build command: kosong. Output directory: `.`.
-4. Deploy. Vercel akan memberi URL seperti `project-nama.vercel.app`.
+1. Kirim isi folder ini ke branch `main`.
+2. Di repositori: **Settings → Pages → Build and deployment**.
+3. Pilih **Deploy from a branch**, branch `main`, folder `/ (root)`.
+4. Simpan. GitHub Pages akan membangun situs setelah beberapa detik.
 
-## Opsi 2: CLI
+## Menaruh di Vercel
 
-Dari folder `site`:
-
-```bash
-npx vercel login
-npx vercel
-npx vercel --prod
-```
-
-Ikuti pertanyaan CLI. Untuk deploy produksi, pilih team/scope yang sesuai.
+1. Impor repositori `andYeap/six-month-contract`.
+2. Framework preset: **Other**. Build command: kosong. Output directory: `.`.
+3. Deploy. Project `six-month-contract` sudah tersimpan di Vercel.
+4. Jika muncul halaman login Vercel, matikan **Deployment Protection** di **Settings → Deployment Protection** lalu redeploy.
 
 ## Catatan
 
 - Halaman memuat `chapters/bab-1.md` sampai `chapters/bab-6.md` lewat `fetch`. Itu bekerja saat di-deploy; jika dibuka langsung lewat `file://`, browser dapat memblokir fetch. Untuk melihat lokal, jalankan `python3 -m http.server 8000` di folder `site`, lalu buka `http://localhost:8000`.
-- Saya tidak bisa men-deploy untuk kamu karena CLI Vercel belum terpasang dan tidak ada login di perangkat ini. Butuh akun Vercel kamu atau GitHub yang kamu tunjukkan.
 - Naskah lengkap 6 bab tersedia. Untuk versi lebih lanjut, tambahkan file `chapters/bab-7.md`, daftarkan di `index.html`, lalu ulang deploy.
+- Nama project/URL: `six-month-contract` (dipilih agar lebih universal dan mudah diingat).

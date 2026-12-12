@@ -21,6 +21,10 @@
       <nav>
         <a href="#bab-1" data-chapter="chapters/bab-1.md">Bab 1 — Hujan di Lantai Depot</a>
         <a href="#bab-2" data-chapter="chapters/bab-2.md">Bab 2 — Jam Sebelas</a>
+        <a href="#bab-3" data-chapter="chapters/bab-3.md">Bab 3 — Tiga Hari</a>
+        <a href="#bab-4" data-chapter="chapters/bab-4.md">Bab 4 — Kunjungan</a>
+        <a href="#bab-5" data-chapter="chapters/bab-5.md">Bab 5 — Titik Tengah</a>
+        <a href="#bab-6" data-chapter="chapters/bab-6.md">Bab 6 — Enam Bulan</a>
       </nav>
     </section>
 
@@ -36,7 +40,7 @@
   </main>
 
   <footer>
-    <p>Dibuat sebagai ruang baca pribadi. Naskah dalam proses.</p>
+    <p>Naskah utuh: enam bab.</p>
   </footer>
 
   <script>
@@ -76,7 +80,7 @@
         const markdown = await response.text();
         reader.innerHTML = `<article class="chapter"><h2>${title}</h2>${renderMarkdown(markdown)}</article>`;
       } catch (error) {
-        reader.innerHTML = `<p class="error">Naskah belum bisa dimuat. Coba buka situs ini lewat Vercel, bukan lewat file lokal.</p>`;
+        reader.innerHTML = `<p class="error">Naskah belum bisa dimuat. Coba buka halaman ini ulang.</p>`;
       }
     }
 
