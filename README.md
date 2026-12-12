@@ -6,8 +6,8 @@ Nama situs: **Nulis**.
 
 ## Tautan publik
 
-- GitHub Pages: https://andyeap.github.io/six-month-contract/
-- Repositori: https://github.com/andYeap/six-month-contract
+- GitHub Pages: https://andyeap.github.io/nulis/
+- Repositori: https://github.com/andYeap/nulis
 
 ## Koleksi
 
@@ -22,13 +22,14 @@ Halaman `koleksi.html` adalah daftar karya. Karya pertama adalah **Enam Bulan un
 
 ## Menaruh di Vercel
 
-1. Impor repositori `andYeap/six-month-contract`.
+1. Impor repositori `andYeap/nulis`.
 2. Framework preset: **Other**. Build command: kosong. Output directory: `.`.
-3. Deploy. Project `six-month-contract` sudah tersimpan di Vercel.
+3. Deploy. Project `nulis` sudah tersimpan di Vercel.
 4. Jika muncul halaman login Vercel, matikan **Deployment Protection** di **Settings → Deployment Protection** lalu redeploy.
 
 ## Catatan
 
 - Halaman memuat `chapters/bab-1.md` sampai `chapters/bab-6.md` lewat `fetch`. Itu bekerja saat di-deploy; jika dibuka langsung lewat `file://`, browser dapat memblokir fetch. Untuk melihat lokal, jalankan `python3 -m http.server 8000` di folder `site`, lalu buka `http://localhost:8000`.
 - Naskah lengkap 6 bab tersedia. Untuk versi lebih lanjut, tambahkan file `chapters/bab-7.md`, daftarkan di `index.html`, lalu ulang deploy.
-- Nama project/URL: `six-month-contract` (dipilih agar lebih universal dan mudah diingat).
+- Nama project/URL: `nulis` (dipilih agar sesuai nama website).
+- URL lama `andyeap.github.io/six-month-contract` dan project Vercel `six-month-contract` tidak lagi dipakai.
