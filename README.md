@@ -1,6 +1,8 @@
-# Enam Bulan untuk Cinta — situs
+# Nulis — Enam Bulan untuk Cinta
 
 Situs statis: HTML, CSS, dan Markdown dibaca oleh JavaScript di browser. Tidak ada build.
+
+Nama situs: **Nulis**.
 
 ## Tautan publik
 
