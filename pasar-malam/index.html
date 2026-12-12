@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nulis — Pasar Malam</title>
+  <meta name="description" content="Novel Pasar Malam oleh Nulis: tentang rumah di bibir pantai, ibuku yang menghilang, dan pasar yang hanya muncul pada malam terakhir.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="hero">
+    <a class="brand" href="../index.html">Nulis</a>
+    <p class="eyebrow">Novel</p>
+    <h1>Pasar Malam</h1>
+    <p class="dek">Lena kembali ke rumah bibir pantai setelah lima belas tahun untuk menjualnya. Di sana ia menemukan kunci, selembar catatan, dan pasar yang hanya muncul pada malam terakhir bulan—pasar bagi orang yang kehilangan sesuatu.</p>
+    <p class="meta">8 bab · 2026</p>
+  </header>
+
+  <main>
+    <section class="chapter-nav" aria-label="Daftar bab">
+      <h2>Daftar bab</h2>
+      <nav>
+        <a href="#bab-1" data-chapter="chapters/bab-1.md">Bab 1 — Rumah di Bibir Pantai</a>
+        <a href="#bab-2" data-chapter="chapters/bab-2.md">Bab 2 — Pasar yang Tidak Ada di Peta</a>
+        <a href="#bab-3" data-chapter="chapters/bab-3.md">Bab 3 — Kue Cokelat</a>
+        <a href="#bab-4" data-chapter="chapters/bab-4.md">Bab 4 — Buku Kasir</a>
+        <a href="#bab-5" data-chapter="chapters/bab-5.md">Bab 5 — Perahu di Muara</a>
+        <a href="#bab-6" data-chapter="chapters/bab-6.md">Bab 6 — Perempuan di Bawah Awang</a>
+        <a href="#bab-7" data-chapter="chapters/bab-7.md">Bab 7 — Surat untuk Lena</a>
+        <a href="#bab-8" data-chapter="chapters/bab-8.md">Bab 8 — Pasar Malam Terakhir</a>
+      </nav>
+    </section>
+
+    <section id="reader" aria-live="polite">
+      <p class="loading">Memuat naskah…</p>
+    </section>
+
+    <section class="about">
+      <h2>Soal cerita</h2>
+      <p>Pasar Malam adalah novel tentang kehilangan, pemilihan, dan warisan. Ia bercerita tentang seorang perempuan yang kembali ke tempat masa lalunya dan menemukan bahwa tidak semua yang pergi benar-benar berakhir.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nulis — novel yang dikumpulkan di sini.</p>
+  </footer>
+
+  <script>
+    const chapters = [
+      { file: "chapters/bab-1.md", title: "Bab 1 — Rumah di Bibir Pantai" },
+      { file: "chapters/bab-2.md", title: "Bab 2 — Pasar yang Tidak Ada di Peta" },
+      { file: "chapters/bab-3.md", title: "Bab 3 — Kue Cokelat" },
+      { file: "chapters/bab-4.md", title: "Bab 4 — Buku Kasir" },
+      { file: "chapters/bab-5.md", title: "Bab 5 — Perahu di Muara" },
+      { file: "chapters/bab-6.md", title: "Bab 6 — Perempuan di Bawah Awang" },
+      { file: "chapters/bab-7.md", title: "Bab 7 — Surat untuk Lena" },
+      { file: "chapters/bab-8.md", title: "Bab 8 — Pasar Malam Terakhir" }
+    ];
+
+    const reader = document.getElementById("reader");
+    const nav = document.querySelector(".chapter-nav nav");
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    }
+
+    function renderMarkdown(markdown) {
+      const safe = escapeHtml(markdown.trim());
+      return safe
+        .split(/\n{2,}/)
+        .map((block) => {
+          const heading = block.match(/^#{1,3}\s+(.+)$/);
+          if (heading) return `<h2>${heading[1]}</h2>`;
+          return `<p>${block.replace(/\n/g, "<br>")}</p>`;
+        })
+        .join("");
+    }
+
+    async function loadChapter(file, title) {
+      reader.innerHTML = `<p class="loading">Memuat ${title}…</p>`;
+      try {
+        const response = await fetch(file);
+        if (!response.ok) throw new Error("Chapter not found");
+        const markdown = await response.text();
+        reader.innerHTML = `<article class="chapter"><h2>${title}</h2>${renderMarkdown(markdown)}</article>`;
+      } catch (error) {
+        reader.innerHTML = `<p class="error">Naskah belum bisa dimuat. Coba buka halaman ini ulang.</p>`;
+      }
+    }
+
+    nav.addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-chapter]");
+      if (!link) return;
+      event.preventDefault();
+      history.replaceState(null, "", link.hash || "#");
+      loadChapter(link.dataset.chapter, link.textContent.trim());
+    });
+
+    loadChapter(chapters[0].file, chapters[0].title);
+  </script>
+</body>
+</html>
