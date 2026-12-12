@@ -9,6 +9,10 @@ Nama situs: **Nulis**.
 - GitHub Pages: https://andyeap.github.io/six-month-contract/
 - Repositori: https://github.com/andYeap/six-month-contract
 
+## Koleksi
+
+Halaman `koleksi.html` adalah daftar karya. Karya pertama adalah **Enam Bulan untuk Cinta**. Untuk menambah karya baru, buat folder/berkas untuk karya itu, tambah entri di `koleksi.html`, dan hubungkan ke halaman baca karya. Tautan **Koleksi** ada di halaman utama.
+
 ## Menaruh di GitHub Pages
 
 1. Kirim isi folder ini ke branch `main`.
