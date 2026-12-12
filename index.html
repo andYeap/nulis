@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enam Bulan untuk Cinta</title>
+  <meta name="description" content="Kumpulan naskah romansa kontrak tentang hotel kecil di Yogyakarta.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Novella</p>
+    <h1>Enam Bulan untuk Cinta</h1>
+    <p class="dek">Sebuah hotel kecil di Yogyakarta, seorang akuntan yang tak bisa meminta bantuan, dan arsitek yang menilai tempat itu untuk membeli. Sepanjang enam bulan, mereka berkontrak: cinta tidak boleh jadi alasan, dan utang tidak boleh jadi alasan berhenti.</p>
+    <p class="meta">Bab 1–6 tersedia</p>
+  </header>
+
+  <main>
+    <section class="chapter-nav" aria-label="Daftar bab">
+      <h2>Daftar bab</h2>
+      <nav>
+        <a href="#bab-1" data-chapter="chapters/bab-1.md">Bab 1 — Hujan di Lantai Depot</a>
+        <a href="#bab-2" data-chapter="chapters/bab-2.md">Bab 2 — Jam Sebelas</a>
+      </nav>
+    </section>
+
+    <section id="reader" aria-live="polite">
+      <p class="loading">Memuat naskah…</p>
+    </section>
+
+    <section class="about">
+      <h2>Soal cerita</h2>
+      <p>Nadia Safira adalah akuntan yang selama bertahun-tahun menjaga Hotel Merdeka bersama ibunya. Ketika utang dan tenggat bertemu, ia bertemu Arka Pratama, arsitek yang menilai properti itu untuk klien yang berpotensi membeli lahannya. Karena keduanya butuh sesuatu yang tidak bisa mereka hitung sendiri, mereka sepakat pada kontrak enam bulan: satu sama lain, dengan batas yang tertulis.</p>
+      <p>Cerita ini tentang warisan dan kemajuan, tentang orang yang menyayangi lewat pengorbanan, dan tentang kenapa "menyelesaikan" sesuatu tidak selalu berarti menyerah.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dibuat sebagai ruang baca pribadi. Naskah dalam proses.</p>
+  </footer>
+
+  <script>
+    const chapters = [
+      { file: "chapters/bab-1.md", title: "Bab 1 — Hujan di Lantai Depot" },
+      { file: "chapters/bab-2.md", title: "Bab 2 — Jam Sebelas" },
+      { file: "chapters/bab-3.md", title: "Bab 3 — Tiga Hari" },
+      { file: "chapters/bab-4.md", title: "Bab 4 — Kunjungan" },
+      { file: "chapters/bab-5.md", title: "Bab 5 — Titik Tengah" },
+      { file: "chapters/bab-6.md", title: "Bab 6 — Enam Bulan" }
+    ];
+
+    const reader = document.getElementById("reader");
+    const nav = document.querySelector(".chapter-nav nav");
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    }
+
+    function renderMarkdown(markdown) {
+      const safe = escapeHtml(markdown.trim());
+      return safe
+        .split(/\n{2,}/)
+        .map((block) => {
+          const heading = block.match(/^#{1,3}\s+(.+)$/);
+          if (heading) return `<h2>${heading[1]}</h2>`;
+          return `<p>${block.replace(/\n/g, "<br>")}</p>`;
+        })
+        .join("");
+    }
+
+    async function loadChapter(file, title) {
+      reader.innerHTML = `<p class="loading">Memuat ${title}…</p>`;
+      try {
+        const response = await fetch(file);
+        if (!response.ok) throw new Error("Chapter not found");
+        const markdown = await response.text();
+        reader.innerHTML = `<article class="chapter"><h2>${title}</h2>${renderMarkdown(markdown)}</article>`;
+      } catch (error) {
+        reader.innerHTML = `<p class="error">Naskah belum bisa dimuat. Coba buka situs ini lewat Vercel, bukan lewat file lokal.</p>`;
+      }
+    }
+
+    nav.addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-chapter]");
+      if (!link) return;
+      event.preventDefault();
+      history.replaceState(null, "", link.hash || "#");
+      loadChapter(link.dataset.chapter, link.textContent.trim());
+    });
+
+    loadChapter(chapters[0].file, chapters[0].title);
+  </script>
+</body>
+</html>
