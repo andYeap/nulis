@@ -1,0 +1,3 @@
+Di laci meja kerja, Adi menemukan kotak kecil berisi surat dan selembar foto. Surat itu ditulis ayahnya, tetapi belum ditujukan siapa pun. Ia menulis tentang tanah keluarga, utang, dan satu keputusan yang tidak bisa dibatalkan: tanah itu dijual untuk membayar biaya sekolah Adi. Adi membaca kalimat terakhir berkali-kali. “Aku tidak minta kamu tahu ini sekarang. Aku hanya ingin kamu tahu bahwa aku tidak memilih untuk mengingkari harga pendidikanmu.”
+
+Adi duduk di lantai kerja. Surat itu bukan permintaan maaf yang terlalu berat; itu pembuktian bahwa ayahnya pernah memilih sesuatu dengan segala kesulitannya. Namun, tanah itu sekarang menjadi jutaan, dan seorang klien datang untuk memastikan prosesnya tetap cepat.

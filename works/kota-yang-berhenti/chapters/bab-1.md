@@ -1,0 +1,3 @@
+Pada pukul tiga sebelas tujuh, seluruh jam di kota itu berhenti. Bukan hanya jam di dinding; jam di pergelangan tangan, jam dapur, bahkan jam minuman yang tadinya berdetak. Kota itu tidak berubah secara dramatis. Orang-orang tetap berjalan, membeli, dan bicara, tetapi waktu terasa seperti sesuatu yang dipegang di udara.
+
+Beni, seorang kurir muda, sedang mengantar surat ketika kejadian itu terjadi. Surat itu bernama “untuk Bu Ani”, dan menurut catatan pos, harus sampai sebelum siang. Ia menatap jam tangga di alun-alun, berhenti tepat di tiga tujuh. Ia mengawatkan surat itu dalam laci jasanya, seperti menyimpan sesuatu yang tidak akan sah ada.

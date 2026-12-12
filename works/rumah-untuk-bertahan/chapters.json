@@ -1,0 +1,31 @@
+{
+  "title": "Rumah untuk Bertahan",
+  "type": "Novel",
+  "dek": "Seorang keluarga di rumah bantaran sungai harus memutuskan apa yang benar-benar ingin mereka selamatkan.",
+  "chapters": [
+    {
+      "file": "chapters/bab-1.md",
+      "title": "Bab 1 — Air Naik"
+    },
+    {
+      "file": "chapters/bab-2.md",
+      "title": "Bab 2 — Keluarga di Atas"
+    },
+    {
+      "file": "chapters/bab-3.md",
+      "title": "Bab 3 — Peroatan"
+    },
+    {
+      "file": "chapters/bab-4.md",
+      "title": "Bab 4 — Yang Tertinggal"
+    },
+    {
+      "file": "chapters/bab-5.md",
+      "title": "Bab 5 — Hujan Berhenti"
+    },
+    {
+      "file": "chapters/bab-6.md",
+      "title": "Bab 6 — Rumah Baru"
+    }
+  ]
+}

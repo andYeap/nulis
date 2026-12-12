@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nulis — Karya</title>
+  <meta name="description" content="Baca karya di Nulis.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <a class="brand" href="index.html">Nulis</a>
+    <p class="eyebrow" id="type">Karya</p>
+    <h1 id="title">Memuat karya…</h1>
+    <p class="dek" id="dek"></p>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <main>
+    <section class="chapter-nav" aria-label="Daftar bab">
+      <h2>Daftar bab</h2>
+      <nav id="nav"></nav>
+    </section>
+
+    <section id="reader" aria-live="polite">
+      <p class="loading">Memuat naskah…</p>
+    </section>
+
+    <section class="about">
+      <h2>Soal cerita</h2>
+      <p id="about">Karya ini dipublikasikan di Nulis.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nulis — tulisan yang dikumpulkan di sini.</p>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const work = params.get("work");
+    const reader = document.getElementById("reader");
+    const nav = document.getElementById("nav");
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    }
+
+    function renderMarkdown(markdown) {
+      const safe = escapeHtml(markdown.trim());
+      return safe
+        .split(/\n{2,}/)
+        .map((block) => {
+          const heading = block.match(/^#{1,3}\s+(.+)$/);
+          if (heading) return `<h2>${heading[1]}</h2>`;
+          return `<p>${block.replace(/\n/g, "<br>")}</p>`;
+        })
+        .join("");
+    }
+
+    async function loadChapter(file, title) {
+      reader.innerHTML = `<p class="loading">Memuat ${title}…</p>`;
+      try {
+        const response = await fetch(file);
+        if (!response.ok) throw new Error("Chapter not found");
+        const markdown = await response.text();
+        reader.innerHTML = `<article class="chapter"><h2>${title}</h2>${renderMarkdown(markdown)}</article>`;
+      } catch (error) {
+        reader.innerHTML = `<p class="error">Naskah belum bisa dimuat. Coba buka halaman ini ulang.</p>`;
+      }
+    }
+
+    if (!work) {
+      document.title = "Nulis — Karya";
+      document.getElementById("title").textContent = "Karya tidak ditentukan";
+      document.getElementById("about").textContent = "Tambahkan parameter ?work=<nama-karya> pada URL untuk membaca karya.";
+    } else {
+      fetch(`works/${work}/chapters.json`)
+        .then((response) => {
+          if (!response.ok) throw new Error("Manifest not found");
+          return response.json();
+        })
+        .then((data) => {
+          document.title = `Nulis — ${data.title}`;
+          document.getElementById("type").textContent = data.type || "Karya";
+          document.getElementById("title").textContent = data.title;
+          document.getElementById("dek").textContent = data.dek || "";
+          document.getElementById("meta").textContent = `${data.chapters.length} bab`;
+          document.getElementById("about").textContent = data.dek || "Karya ini dipublikasikan di Nulis.";
+
+          data.chapters.forEach((chapter, index) => {
+            const link = document.createElement("a");
+            link.href = `#bab-${index + 1}`;
+            link.dataset.chapter = chapter.file;
+            link.textContent = chapter.title;
+            nav.appendChild(link);
+          });
+
+          nav.addEventListener("click", (event) => {
+            const link = event.target.closest("a[data-chapter]");
+            if (!link) return;
+            event.preventDefault();
+            history.replaceState(null, "", link.hash || "#");
+            loadChapter(link.dataset.chapter, link.textContent.trim());
+          });
+
+          loadChapter(data.chapters[0].file, data.chapters[0].title);
+        })
+        .catch(() => {
+          document.title = "Nulis — Karya tidak ditemukan";
+          document.getElementById("title").textContent = "Karya tidak ditemukan";
+          document.getElementById("about").textContent = "Periksa URL atau kembali ke halaman Koleksi.";
+        });
+    }
+  </script>
+</body>
+</html>

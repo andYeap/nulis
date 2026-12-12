@@ -1,0 +1,23 @@
+{
+  "title": "Ponsel di Bawah Taman",
+  "type": "Novella",
+  "dek": "Rina menemukan ponsel lama di bawah taman dan mulai menerima pesan dari seseorang yang sedang hilang.",
+  "chapters": [
+    {
+      "file": "chapters/bab-1.md",
+      "title": "Bab 1 — Tanah yang Terbuka"
+    },
+    {
+      "file": "chapters/bab-2.md",
+      "title": "Bab 2 — Pesan dari Nomor Lama"
+    },
+    {
+      "file": "chapters/bab-3.md",
+      "title": "Bab 3 — Teman yang Tidak Ada"
+    },
+    {
+      "file": "chapters/bab-4.md",
+      "title": "Bab 4 — Panggilan Terakhir"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Adi turun dari mobil pada pagi yang terlalu cerah untuk duka. Rumah ayahnya di ujung desa itu masih berdiri, tetapi jalannya sudah patah di beberapa titik dan pohon mangga telah merambah tembok. Ia membuka pintu dengan kunci yang diasukan ibunya bertahun-tahun lalu. Di dalam, bau kopi dan tanah kering menyambutnya seperti sebuah ucapan yang terlalu lama tidak diucapkan.
+
+Ibunya duduk di teras, tidak langsung bangun. “Kamu datang,” kata ibunya. Adi menjawab, “Aku datang untuk ubah sudi.” Ibunya hanya mengangguk, lalu memintanya membuka pintu dapur. Di sana, nasi masih hangat dalam wadah besi, seolah rumah ini tidak tahu bahwa ayahnya sudah pergi.

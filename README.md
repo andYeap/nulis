@@ -12,7 +12,7 @@ Nama situs: **Nulis**.
 
 ## Koleksi
 
-Halaman `koleksi.html` adalah daftar karya: 1 novel, 1 novella, 20 cerita pendek, 15 puisi, dan 14 esej, total 51 karya. **Pasar Malam** adalah novel 8 bab + 4 antologi: Catatan Ibu (surat/diary), Catatan Lapangan (reportase), Buku Kasir (daftar fragmentar), dan Wawancara (transkrip). **Enam Bulan untuk Cinta** adalah novella 6 bab. Daftar lengkapnya ada di halaman Koleksi. Setiap karya punya halaman sendiri. Untuk menambah karya baru, buat halaman HTML di folder ini, tambah entri di `koleksi.html`, dan hubungkan ke halaman baca karya. Tautan **Koleksi** ada di halaman utama.
+Halaman `koleksi.html` adalah daftar karya: 3 novel, 3 novella, 20 cerita pendek, 15 puisi, dan 14 esej, total 55 karya. **Pasar Malam** (8 bab + 4 antologi), **Kota yang Berhenti** (6 bab), dan **Rumah untuk Bertahan** (6 bab) adalah novel; **Enam Bulan untuk Cinta** (6 bab), **Yang Pulang di Pulangan** (4 bab), dan **Ponsel di Bawah Taman** (4 bab) adalah novella. Karya baru yang memakai pembaca `baca.html?work=...` tersimpan di `works/`. Daftar lengkapnya ada di halaman Koleksi. Setiap karya punya halaman sendiri. Untuk menambah karya baru, buat halaman HTML di folder ini, tambah entri di `koleksi.html`, dan hubungkan ke halaman baca karya. Tautan **Koleksi** ada di halaman utama.
 
 ## Menaruh di GitHub Pages
 

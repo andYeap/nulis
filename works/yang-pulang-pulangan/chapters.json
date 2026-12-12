@@ -1,0 +1,23 @@
+{
+  "title": "Yang Pulang di Pulangan",
+  "type": "Novella",
+  "dek": "Adi kembali ke kampung untuk membungkus ayahnya dan menemukan surat yang mengubah arti rumah itu.",
+  "chapters": [
+    {
+      "file": "chapters/bab-1.md",
+      "title": "Bab 1 — Rumah di Ujung Desa"
+    },
+    {
+      "file": "chapters/bab-2.md",
+      "title": "Bab 2 — Surat yang Terlamanya"
+    },
+    {
+      "file": "chapters/bab-3.md",
+      "title": "Bab 3 — Saat Ibu Bicara"
+    },
+    {
+      "file": "chapters/bab-4.md",
+      "title": "Bab 4 — Pulang Lebih Dekat"
+    }
+  ]
+}

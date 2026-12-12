@@ -1,0 +1,31 @@
+{
+  "title": "Kota yang Berhenti",
+  "type": "Novel",
+  "dek": "Di kota yang jam-jamnya berhenti, seorang kurir harus mengantar satu surat sebelum kota menemukan cara kembali berjalan.",
+  "chapters": [
+    {
+      "file": "chapters/bab-1.md",
+      "title": "Bab 1 — Jam yang Berhenti"
+    },
+    {
+      "file": "chapters/bab-2.md",
+      "title": "Bab 2 — Kurir"
+    },
+    {
+      "file": "chapters/bab-3.md",
+      "title": "Bab 3 — Surat di Bagasi"
+    },
+    {
+      "file": "chapters/bab-4.md",
+      "title": "Bab 4 — Waktu yang Kosong"
+    },
+    {
+      "file": "chapters/bab-5.md",
+      "title": "Bab 5 — Kota yang Membisik"
+    },
+    {
+      "file": "chapters/bab-6.md",
+      "title": "Bab 6 — Jam Berjalan Lagi"
+    }
+  ]
+}
