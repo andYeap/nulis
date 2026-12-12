@@ -12,7 +12,7 @@ Nama situs: **Nulis**.
 
 ## Koleksi
 
-Halaman `koleksi.html` adalah daftar karya. Karya pertama adalah **Enam Bulan untuk Cinta**. Untuk menambah karya baru, buat folder/berkas untuk karya itu, tambah entri di `koleksi.html`, dan hubungkan ke halaman baca karya. Tautan **Koleksi** ada di halaman utama.
+Halaman `koleksi.html` adalah daftar karya. Karya pertama adalah **Enam Bulan untuk Cinta**. Karya lain: **Ikut Angin** (cerita pendek), **Untuk yang Pulang** (puisi), dan **Catatan untuk Nulis** (esej). Setiap karya punya halaman sendiri. Untuk menambah karya baru, buat halaman HTML di folder ini, tambah entri di `koleksi.html`, dan hubungkan ke halaman baca karya. Tautan **Koleksi** ada di halaman utama.
 
 ## Menaruh di GitHub Pages
 
