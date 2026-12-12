@@ -1,0 +1,23 @@
+{
+  "title": "Teman Lama, Hati Baru",
+  "type": "Novella",
+  "dek": "Dua mantan kekasih bertemu lagi saat membantu menyiapkan sebuah pernikahan dan harus menghadapi apa yang mereka tinggalkan.",
+  "chapters": [
+    {
+      "file": "chapters/bab-1.md",
+      "title": "Bab 1 — Undangan"
+    },
+    {
+      "file": "chapters/bab-2.md",
+      "title": "Bab 2 — Satu Meja"
+    },
+    {
+      "file": "chapters/bab-3.md",
+      "title": "Bab 3 — Hujan"
+    },
+    {
+      "file": "chapters/bab-4.md",
+      "title": "Bab 4 — Pagi Berikutnya"
+    }
+  ]
+}
